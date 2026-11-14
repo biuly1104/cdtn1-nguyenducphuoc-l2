@@ -286,3 +286,54 @@ Các tài liệu phân tích, thiết kế và đặc tả được lưu trong t
 **Commit triển khai CRUD Ticket:** `47bf629`.
 
 
+
+---
+
+### Tiến độ BT3 – Kiểm thử và Đóng gói prototype
+
+- [x] Hoàn thành kế hoạch kiểm thử tại `docs/test-plan.md`.
+- [x] Thực hiện 12 test case API, kết quả **12 PASS, 0 FAIL**.
+- [x] Chạy kiểm thử tự động bằng Maven, kết quả **7 tests, 0 failures, 0 errors, BUILD SUCCESS**.
+- [x] Ghi nhận, sửa lỗi và kiểm thử lại **3 lỗi BUG-01, BUG-02, BUG-03**, trong đó có lỗi mức Major.
+- [x] Khắc phục lỗi API trả về thông tin stack trace (BUG-01).
+- [x] Khắc phục lỗi thông báo API không đầy đủ (BUG-02).
+- [x] Khắc phục lỗi xóa khách hàng có thiết bị liên kết: trả về **HTTP 409 Conflict** thay vì HTTP 500 (BUG-03).
+- [x] Đóng gói Frontend, Backend và MySQL bằng Docker Compose.
+- [x] Chạy thành công hệ thống tại `http://localhost:3000`.
+- [x] Kiểm tra API `GET /api/tickets` trả về **HTTP 200 OK**.
+- [x] Clone repository từ GitHub sang thư mục sạch và triển khai thành công bằng Docker Compose.
+- [x] Hoàn thành hướng dẫn triển khai bằng tiếng Anh tại `docs/deployment-guide.md`.
+- [x] Hoàn thành checklist bảo mật tại `docs/checklist-bao-mat.md`.
+- [x] Hoàn thành tài liệu API tiếng Anh cho track SE tại `docs/api-docs/README.md`.
+- [x] Cập nhật API Contract theo mã nguồn Backend thực tế.
+- [x] Lưu ảnh minh chứng triển khai, kiểm thử và sửa lỗi trong `docs/screenshots/`.
+- [x] Commit và push mã nguồn, tài liệu lên GitHub.
+
+**Kết quả:** Hoàn thành BT3 – Kiểm thử và Đóng gói prototype Smart CRM Mekong Mobile, luồng L2 – Tiếp nhận và phân loại yêu cầu bảo hành.
+
+**Các tài liệu và minh chứng BT3:**
+
+| Tài liệu | Đường dẫn |
+|---|---|
+| Kế hoạch kiểm thử | [`docs/test-plan.md`](docs/test-plan.md) |
+| Báo cáo kiểm thử | [`docs/test-report.md`](docs/test-report.md) |
+| Nhật ký lỗi | [`docs/bug-log.md`](docs/bug-log.md) |
+| Hướng dẫn triển khai | [`docs/deployment-guide.md`](docs/deployment-guide.md) |
+| Checklist bảo mật | [`docs/checklist-bao-mat.md`](docs/checklist-bao-mat.md) |
+| Tài liệu API tiếng Anh | [`docs/api-docs/README.md`](docs/api-docs/README.md) |
+| API Contract | [`docs/api-contract.md`](docs/api-contract.md) |
+| Ảnh kiểm thử Maven | [`docs/screenshots/bt3-maven-7-tests-pass.png`](docs/screenshots/bt3-maven-7-tests-pass.png) |
+| Ảnh triển khai clean clone | [`docs/screenshots/bt3-clean-clone-success.png`](docs/screenshots/bt3-clean-clone-success.png) |
+| Ảnh kiểm thử BUG-03 | [`docs/screenshots/BUG-03-after.png`](docs/screenshots/BUG-03-after.png) |
+
+**Các commit BT3 tiêu biểu:**
+
+- `8a12de2` – Sửa BUG-03 và bổ sung minh chứng kiểm thử.
+- `34e782e` – Hoàn thiện tài liệu triển khai, bảo mật và API.
+- `3c38747` – Đồng bộ API Contract với Backend.
+
+**Hạn chế hiện tại:** Prototype chưa triển khai xác thực người dùng, phân quyền theo vai trò và HTTPS cho môi trường production. Các hạn chế được ghi nhận trong checklist bảo mật.
+
+**Repository GitHub:** https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2
+
+
