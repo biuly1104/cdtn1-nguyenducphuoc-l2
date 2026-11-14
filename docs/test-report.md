@@ -93,10 +93,6 @@
 
 
 
-\*Các chỉ số sẽ được cập nhật sau khi thực hiện kiểm thử.\*
-
-
-
 \## 5. Danh sách lỗi phát hiện
 
 
@@ -116,11 +112,41 @@ Các lỗi thực tế sẽ được ghi trong `docs/bug-log.md`, kèm mức đ�
 - Chưa chạy: **0**
 - Minh chứng: `docs/screenshots/TC01.png` đến `TC12.png`, kèm `TC08-1000.png` cho trường hợp biên 1000 ký tự.
 
-Các test case bao gồm luồng đúng, giá trị biên, dữ liệu không hợp lệ và bảo mật/chất lượng dữ liệu. Nhóm kiểm thử tái lập độc lập chưa có đủ minh chứng và cần được bổ sung.
+Các test case bao gồm luồng đúng, giá trị biên, dữ liệu không hợp lệ và bảo mật/chất lượng dữ liệu. Kiểm thử tái lập TC06 đã được thực hiện thành công, có minh chứng docs/screenshots/TC06-Retest.png. Đây là lần kiểm thử lại của TC06, không tính thêm test case độc lập.
 
 Bộ kiểm thử Maven đã chạy thành công với kết quả 7 tests, 0 failures, 0 errors khi môi trường MySQL và biến `DB_PASSWORD` được cấu hình đầy đủ.
 
 Các lỗi đã phát hiện và sửa được ghi trong `docs/bug-log.md`. Hiện có 2 lỗi đã sửa và xác nhận; lỗi thứ ba chưa hoàn thành.
 
 **Đánh giá:** Các test case đã thực hiện đều PASS theo kết quả ghi nhận, nhưng hồ sơ Workshop Buổi 14 chưa hoàn thiện đầy đủ vì còn thiếu minh chứng kiểm thử tái lập và BUG-03.
+
+
+## 7. Kiểm thử tự động bằng Maven (BT3)
+
+- Môi trường: Docker, Maven 3.9, Java 17, MySQL 8.0.
+- Mã nguồn: Bản clone sạch từ GitHub.
+- Kết nối CSDL: `jdbc:mysql://db:3306/mekong_mobile` qua mạng Docker.
+- Bộ kiểm thử:
+  - `BackendApplicationTests`: 1 PASS.
+  - `TicketServiceTest`: 6 PASS.
+- Tổng kết: **7 tests, 0 failures, 0 errors, 0 skipped**.
+- Kết quả Maven: **BUILD SUCCESS**.
+- Minh chứng: `docs/screenshots/bt3-maven-7-tests-pass.png`.
+
+Lần chạy Maven đầu tiên thất bại do container kiểm thử chưa được cấu hình kết nối MySQL. Sau khi bổ sung mạng Docker, URL CSDL và biến môi trường, toàn bộ 7 bài kiểm thử đã PASS.
+
+## 8. Kiểm thử triển khai từ bản clone sạch (BT3)
+
+- Nguồn: Repository GitHub, nhánh `main`, commit `47d2e15`.
+- Thư mục kiểm thử: `C:\Users\phuoc\bt3-clean-test`.
+- Docker Compose project: `bt3_clean_test`.
+- MySQL: Tạo volume mới `bt3_clean_test_mysql_data`, trạng thái Healthy.
+- Backend và frontend: Build và khởi động thành công.
+- API kiểm tra: `GET http://localhost:3001/api/tickets`.
+- Kết quả: **HTTP 200**, trả về hai phiếu mẫu `DEMO-TICKET-001` và `DEMO-TICKET-002`.
+- Giao diện: `http://localhost:3001` hiển thị danh sách hai phiếu bảo hành.
+- Minh chứng: `docs/screenshots/bt3-clean-clone-success.png`.
+
+**Kết luận:** Prototype đã triển khai thành công từ bản clone GitHub với cơ sở dữ liệu MySQL riêng và dữ liệu mẫu được khởi tạo tự động.
+
 

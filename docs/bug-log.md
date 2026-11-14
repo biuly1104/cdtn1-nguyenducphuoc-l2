@@ -57,3 +57,22 @@
 - **Fix Commit:** `71e7147`
 - **Evidence:** `docs/screenshots/TC07.png` (trước sửa) và `docs/screenshots/BUG-02-after.png` (sau sửa).
 
+## BUG-03 – Xóa khách hàng có thiết bị liên kết trả về HTTP 500
+
+- **Severity:** Major
+- **Related Test Case:** BUG-03 – Customer Delete Validation
+- **Module:** Backend – CustomerService
+- **Status:** Fixed & Retested (PASS)
+- **Description:** Khi xóa khách hàng đang có thiết bị liên kết, API trả về HTTP 500 Internal Server Error thay vì thông báo lỗi nghiệp vụ phù hợp.
+- **Steps to Reproduce:**
+  1. Khởi động hệ thống Docker với dữ liệu mẫu.
+  2. Xác nhận khách hàng ID 101 có thiết bị liên kết trong bảng `device`.
+  3. Gửi `DELETE http://localhost:3001/api/customers/101` trên bản clone kiểm thử trước khi sửa.
+- **Expected Result:** HTTP 409 Conflict, có thông báo không thể xóa khách hàng đang có thiết bị liên kết.
+- **Actual Result (Before Fix):** HTTP 500 Internal Server Error.
+- **Root Cause:** `CustomerService.deleteCustomer()` gọi xóa khách hàng mà không kiểm tra thiết bị liên kết, dẫn đến vi phạm ràng buộc khóa ngoại trong MySQL.
+- **Fix:** Bổ sung `DeviceRepository.existsByCustomerId()` và kiểm tra trước khi xóa. Nếu có thiết bị liên kết, trả về HTTP 409 Conflict.
+- **Retest Result:** `DELETE http://localhost:8080/api/customers/101` trả về HTTP 409 và thông báo `Khong the xoa khach hang dang co thiet bi lien ket` – PASS.
+- **Fix Commit:** Chưa tạo, sẽ cập nhật sau khi commit.
+- **Evidence:** `docs/screenshots/BUG-03-after.png`.
+

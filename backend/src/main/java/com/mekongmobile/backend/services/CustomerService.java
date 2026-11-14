@@ -2,6 +2,7 @@ package com.mekongmobile.backend.services;
 
 import com.mekongmobile.backend.Customer;
 import com.mekongmobile.backend.repositories.CustomerRepository;
+import com.mekongmobile.backend.repositories.DeviceRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -12,9 +13,13 @@ import java.util.List;
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
+    private final DeviceRepository deviceRepository;
 
-    public CustomerService(CustomerRepository customerRepository) {
+    public CustomerService(
+            CustomerRepository customerRepository,
+            DeviceRepository deviceRepository) {
         this.customerRepository = customerRepository;
+        this.deviceRepository = deviceRepository;
     }
 
     // Lấy danh sách khách hàng
@@ -72,6 +77,14 @@ public class CustomerService {
     // Xóa khách hàng
     public void deleteCustomer(Long id) {
         Customer customer = getCustomerById(id);
+
+        // BUG-03: Không cho xóa khách hàng đang có thiết bị liên kết
+        if (deviceRepository.existsByCustomerId(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Khong the xoa khach hang dang co thiet bi lien ket");
+        }
+
         customerRepository.delete(customer);
     }
 
