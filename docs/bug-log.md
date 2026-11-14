@@ -73,6 +73,6 @@
 - **Root Cause:** `CustomerService.deleteCustomer()` gọi xóa khách hàng mà không kiểm tra thiết bị liên kết, dẫn đến vi phạm ràng buộc khóa ngoại trong MySQL.
 - **Fix:** Bổ sung `DeviceRepository.existsByCustomerId()` và kiểm tra trước khi xóa. Nếu có thiết bị liên kết, trả về HTTP 409 Conflict.
 - **Retest Result:** `DELETE http://localhost:8080/api/customers/101` trả về HTTP 409 và thông báo `Khong the xoa khach hang dang co thiet bi lien ket` – PASS.
-- **Fix Commit:** Chưa tạo, sẽ cập nhật sau khi commit.
+- **Fix Commit:** `8a12de2`
 - **Evidence:** `docs/screenshots/BUG-03-after.png`.
 
