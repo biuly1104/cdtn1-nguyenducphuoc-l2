@@ -69,8 +69,44 @@ Các kết quả PASS được ghi nhận dựa trên kết quả kiểm thử t
 
 Sinh viên chịu trách nhiệm kiểm tra tính chính xác của nội dung do AI hỗ trợ trước khi nộp bài.
 
-## Cam kết
+## Khai báo sử dụng AI - Kiểm thử phiên bản bàn giao v1.0
 
+- Ngày thực hiện: 26/11/2026.
+- Công cụ AI: ChatGPT (OpenAI).
+- Mục đích: Hỗ trợ hoàn thiện và kiểm thử phiên bản bàn giao BT3.
+
+| STT | Nội dung sử dụng AI | Cách sinh viên kiểm chứng |
+| --- | --- | --- |
+| 1 | Hướng dẫn tạo và push tag v1.0 | Trực tiếp thực hiện lệnh Git và kiểm tra kết quả CMD |
+| 2 | Hướng dẫn xác minh tag và commit | Sử dụng git ls-remote để kiểm tra repository từ xa |
+| 3 | Hướng dẫn clone phiên bản v1.0 | Clone trực tiếp từ GitHub vào thư mục kiểm thử mới |
+| 4 | Hướng dẫn triển khai bằng hai lệnh | Trực tiếp chạy lệnh trên Windows CMD, không chỉnh sửa cấu hình |
+| 5 | Hỗ trợ phân tích trạng thái Docker | Kiểm tra kết quả docker compose ps |
+| 6 | Hỗ trợ kiểm thử API | Trực tiếp sử dụng curl và đối chiếu HTTP Status, JSON |
+| 7 | Hỗ trợ đánh giá giao diện | Mở trình duyệt, kiểm tra dữ liệu và chụp ảnh thực tế |
+| 8 | Hỗ trợ tổng hợp kết quả kiểm thử | Đối chiếu với kết quả CMD và ảnh minh chứng |
+| 9 | Hỗ trợ cập nhật tài liệu | Sinh viên kiểm tra, chỉnh sửa và lưu tài liệu trong repository |
+
+### Kết quả đã kiểm chứng
+
+- Tag v1.0 tồn tại trên GitHub và trỏ đúng commit 931f36a.
+- Triển khai thành công bằng đúng hai lệnh sau khi clone.
+- Kiểm thử triển khai: 10/10 tiêu chí PASS.
+- BUG-04 được xác nhận khắc phục trên phiên bản bàn giao.
+- Ảnh minh chứng được chụp từ giao diện thực tế.
+
+### Giới hạn và trách nhiệm
+
+AI hỗ trợ đề xuất lệnh, phân tích kết quả và soạn thảo tài liệu. Sinh viên trực tiếp thực hiện các thao tác Git, Docker, kiểm thử API và kiểm tra giao diện.
+
+Trong quá trình thực hiện BT3, AI từng đưa ra hướng dẫn chưa đầy đủ về nội dung PDF cần nộp. Sau khi nhận phản hồi của giảng viên, sinh viên đã rà soát lại yêu cầu và thực hiện bổ sung.
+
+Không sử dụng AI để tạo giả kết quả kiểm thử hoặc ảnh minh chứng.
+
+Sinh viên chịu trách nhiệm kiểm tra tính chính xác của nội dung, mã nguồn, tài liệu và sản phẩm bàn giao.
+
+
+## Cam kết
 
 Tôi xác nhận đã đọc, hiểu và chịu trách nhiệm về toàn bộ nội dung nộp.
 

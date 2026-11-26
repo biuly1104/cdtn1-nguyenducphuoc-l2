@@ -200,3 +200,85 @@ Environment: Independent local repository clone with a new Docker network and My
 The updated environment configuration was successfully verified without manual password configuration.
 
 The final GitHub release tag must be verified separately before submission.
+
+## 9. Release v1.0 Deployment Verification
+
+### 9.1. Release Information
+
+- Verification date: November 26, 2026.
+- Release tag: v1.0.
+- Commit: 931f36a0209873db6e74001bebfc4eb5c7bc0294.
+- Environment: Windows and Docker Desktop.
+- Database: MySQL 8.0 with a newly created volume.
+- Source: Fresh clone directly from GitHub.
+
+### 9.2. Clone the Release
+
+```bash
+git clone --branch v1.0 https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2.git
+cd cdtn1-nguyenducphuoc-l2
+```
+
+The detached HEAD state is expected when checking out a release tag.
+
+### 9.3. Two-Command Deployment
+
+Windows CMD:
+
+```cmd
+copy .env.example .env
+docker compose up -d
+```
+
+Linux, macOS or Git Bash:
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+No additional manual configuration is required for the demo environment.
+
+The Windows CMD procedure was successfully verified on November 26, 2026.
+
+### 9.4. Verification Results
+
+| Verification item | Actual result | Status |
+| --- | --- | --- |
+| Remote release tag | v1.0 exists and points to commit 931f36a | PASS |
+| Fresh clone | Successfully cloned from GitHub | PASS |
+| Environment file | Successfully copied without manual editing | PASS |
+| Docker Compose | Running 7/7 | PASS |
+| MySQL | Healthy with a new volume | PASS |
+| Backend | Running on port 8080 | PASS |
+| Frontend | Running on port 3000 | PASS |
+| GET /api/tickets | HTTP 200 with two demo tickets | PASS |
+| GET /api/issue-categories | HTTP 200 with three issue categories | PASS |
+| Frontend interface | Two demo tickets displayed correctly | PASS |
+
+Total: 10/10 verification criteria passed.
+
+### 9.5. Application Access
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:8080
+- API Documentation: [API Docs](api-docs/README.md)
+- Detailed verification results: [Test Report](test-report.md)
+
+### 9.6. Deployment Evidence
+
+![Release v1.0 deployment success](screenshots/bt3-v1-release-frontend-success.png)
+
+### 9.7. Conclusion
+
+Release v1.0 was successfully deployed from a fresh GitHub clone using exactly two deployment commands after cloning.
+
+BUG-04, related to the missing database environment variable, was confirmed fixed on the published release.
+
+Release URL:
+
+https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2/tree/v1.0
+
+The prototype is suitable for demonstration and academic evaluation. Authentication, authorization, HTTPS and production security hardening remain outside the current implementation.
+
+This verification section and its screenshot were added to the main branch after release testing. The original v1.0 tag remains unchanged.

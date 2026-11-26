@@ -277,3 +277,79 @@ Bản phát hành chính thức tag v1.0 cần được kiểm thử riêng sau 
 - Dữ liệu khách hàng được bảo toàn sau khi thao tác DELETE bị từ chối.
 - Các kết quả kiểm thử hồi quy được ghi nhận riêng, không cộng dồn vào 12 test case API ban đầu.
 - Phiên bản bàn giao từ tag v1.0 vẫn cần được kiểm thử riêng.
+
+## 11. Kết quả kiểm thử triển khai từ tag v1.0
+
+### 11.1. Thông tin kiểm thử
+
+- Ngày kiểm thử: 26/11/2026.
+- Phiên bản bàn giao: v1.0.
+- Commit: 931f36a0209873db6e74001bebfc4eb5c7bc0294.
+- Nguồn: GitHub repository.
+- Môi trường: Windows, Docker Desktop, CMD và Chrome.
+- Thư mục kiểm thử: bt3-v1-release-test.
+- Cơ sở dữ liệu: MySQL 8.0 với volume mới.
+
+### 11.2. Quy trình triển khai
+
+Clone trực tiếp phiên bản v1.0 từ GitHub:
+
+```bash
+git clone --branch v1.0 https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2.git
+```
+
+Sau khi vào thư mục vừa clone, thực hiện đúng hai lệnh triển khai trên Windows CMD:
+
+```cmd
+copy .env.example .env
+docker compose up -d
+```
+
+Không chỉnh sửa mã nguồn, biến môi trường hoặc cấu hình Docker sau khi clone.
+
+### 11.3. Kết quả kiểm thử
+
+| STT | Nội dung kiểm thử | Kết quả thực tế | Đánh giá |
+| --- | --- | --- | --- |
+| 1 | Xác minh tag v1.0 | Tồn tại trên GitHub và trỏ đúng commit | PASS |
+| 2 | Clone từ GitHub | Clone thành công | PASS |
+| 3 | Sao chép file môi trường | 1 file(s) copied | PASS |
+| 4 | Docker Compose | Running 7/7, không thiếu biến môi trường | PASS |
+| 5 | MySQL | Up (healthy), volume mới | PASS |
+| 6 | Backend | Up, port 8080 | PASS |
+| 7 | Frontend | Up, port 3000 | PASS |
+| 8 | GET /api/tickets | HTTP 200, trả về 2 phiếu mẫu | PASS |
+| 9 | GET /api/issue-categories | HTTP 200, trả về 3 danh mục lỗi | PASS |
+| 10 | Giao diện danh sách phiếu bảo hành | Hiển thị đầy đủ 2 phiếu mẫu | PASS |
+
+### 11.4. Tổng hợp kết quả
+
+- Tổng số tiêu chí kiểm tra triển khai: 10.
+- PASS: 10/10.
+- FAIL: 0.
+- Tỷ lệ đạt: 100%.
+- BUG-04: Đã được xác nhận khắc phục trên phiên bản v1.0 tải trực tiếp từ GitHub.
+
+Kết quả kiểm thử triển khai được thống kê riêng, không cộng dồn vào 12 test case API và 7 automated tests đã thực hiện trước đó.
+
+### 11.5. Minh chứng
+
+Giao diện Smart CRM sau khi triển khai thành công từ tag v1.0:
+
+![Kiem thu trien khai v1.0 thanh cong](screenshots/bt3-v1-release-frontend-success.png)
+
+Kết quả kiểm tra CMD được ghi nhận từ quá trình triển khai thực tế ngày 26/11/2026.
+
+### 11.6. Kết luận
+
+Prototype Smart CRM - Mekong Mobile phiên bản v1.0 có thể được triển khai bằng đúng hai lệnh sau khi clone repository, không yêu cầu cấu hình thủ công bổ sung.
+
+Các thành phần Frontend, Backend và MySQL hoạt động thành công. Hai API được kiểm tra trả về HTTP 200 cùng dữ liệu mẫu chính xác.
+
+Phiên bản bàn giao:
+
+https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2/tree/v1.0
+
+Kết quả này xác nhận khả năng triển khai và các chức năng được kiểm tra, không đồng nghĩa với việc toàn bộ hệ thống đã đạt tiêu chuẩn production.
+
+Tài liệu và ảnh minh chứng tại mục này được bổ sung trên nhánh main sau khi kiểm thử tag v1.0. Tag v1.0 được giữ nguyên.

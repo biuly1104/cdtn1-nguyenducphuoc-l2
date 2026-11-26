@@ -461,3 +461,54 @@ Các tài liệu phân tích, thiết kế và đặc tả được lưu trong t
 **Repository GitHub:** https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2
 
 
+
+## Kết quả kiểm thử phiên bản bàn giao v1.0
+
+Ngày kiểm thử: 26/11/2026.
+
+Phiên bản v1.0 đã được clone trực tiếp từ GitHub và triển khai thành công bằng đúng hai lệnh, không cần cấu hình thủ công.
+
+### Tổng hợp kết quả BT3
+
+| Hạng mục | Kết quả |
+| --- | --- |
+| API test cases | 12/12 PASS |
+| Automated tests (Maven) | 7/7 PASS |
+| Lỗi đã ghi nhận và khắc phục | 4/4 |
+| API Documentation | 12/12 endpoints |
+| Kiểm thử triển khai v1.0 | 10/10 PASS |
+| MySQL | Healthy |
+| Backend | Running - port 8080 |
+| Frontend | Running - port 3000 |
+| Dữ liệu mẫu | 2 phiếu bảo hành, 3 danh mục lỗi |
+| BUG-04 | Fixed and Verified |
+
+### Phiên bản bàn giao
+
+- Release tag: v1.0.
+- Release commit: 931f36a.
+- [Source code v1.0](https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2/tree/v1.0)
+
+### Tài liệu kiểm thử và triển khai
+
+- [Test Plan](docs/test-plan.md)
+- [Test Report](docs/test-report.md)
+- [Bug Log](docs/bug-log.md)
+- [Deployment Guide](docs/deployment-guide.md)
+- [API Documentation](docs/api-docs/README.md)
+- [Security Checklist](docs/checklist-bao-mat.md)
+- [AI Disclosure](docs/ai-disclosure.md)
+
+### Minh chứng triển khai v1.0
+
+![Smart CRM v1.0 deployment success](docs/screenshots/bt3-v1-release-frontend-success.png)
+
+### Giới hạn của prototype
+
+Prototype phục vụ mục đích học tập, kiểm thử và trình diễn nghiệp vụ L2.
+
+Các chức năng xác thực, phân quyền và HTTPS chưa được triển khai. Mật khẩu mặc định chỉ sử dụng cho môi trường demo.
+
+Kết quả kiểm thử chỉ xác nhận các tiêu chí và chức năng đã được kiểm tra, không khẳng định hệ thống đạt tiêu chuẩn production.
+
+Tài liệu và minh chứng kiểm thử v1.0 được bổ sung trên nhánh main sau khi kiểm thử. Tag v1.0 được giữ nguyên.

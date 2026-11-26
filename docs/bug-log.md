@@ -123,3 +123,53 @@
 - Chưa sửa: 0.
 
 BUG-04 được bổ sung sau phản hồi của giảng viên. Kết quả kiểm thử từ tag v1.0 sẽ được xác nhận riêng sau khi phát hành.
+
+
+## Kiểm thử xác nhận BUG-04 trên phiên bản v1.0
+
+- Ngày kiểm thử: 26/11/2026.
+- Release tag: v1.0.
+- Release commit: 931f36a.
+- Fix commit: ec9b949.
+- Môi trường: Windows, Docker Desktop.
+- Nguồn kiểm thử: Clone trực tiếp từ GitHub.
+- Severity: Major.
+- Status: Fixed and Verified.
+
+### Kết quả kiểm thử lại
+
+| Nội dung kiểm tra | Kết quả thực tế | Đánh giá |
+| --- | --- | --- |
+| Clone tag v1.0 | Thành công | PASS |
+| copy .env.example .env | 1 file(s) copied | PASS |
+| docker compose up -d | Running 7/7 | PASS |
+| Biến môi trường DB_PASSWORD | Không còn lỗi thiếu biến | PASS |
+| MySQL | Healthy | PASS |
+| Backend và Frontend | Up | PASS |
+| API danh sách phiếu bảo hành | HTTP 200, 2 phiếu mẫu | PASS |
+| API danh mục lỗi | HTTP 200, 3 danh mục | PASS |
+| Giao diện Frontend | Hiển thị dữ liệu chính xác | PASS |
+
+### Minh chứng
+
+![BUG-04 release verification](screenshots/bt3-v1-release-frontend-success.png)
+
+### Kết luận
+
+BUG-04 đã được xác nhận khắc phục trên phiên bản v1.0 tải trực tiếp từ GitHub.
+
+Prototype triển khai thành công bằng đúng hai lệnh sau khi clone, không cần chỉnh sửa file môi trường hoặc cấu hình Docker.
+
+Tổng hợp trạng thái lỗi:
+
+- Tổng số lỗi ghi nhận: 4.
+- Major: 3.
+- Minor: 1.
+- Đã sửa và kiểm thử lại: 4/4.
+- Lỗi chưa xử lý trong Bug Log: 0.
+
+Kết quả kiểm thử bổ sung không làm thay đổi tổng số lỗi đã ghi nhận.
+
+Mật khẩu cơ sở dữ liệu mặc định chỉ phục vụ môi trường demo, không sử dụng cho production.
+
+Minh chứng được bổ sung trên nhánh main sau khi kiểm thử. Tag v1.0 được giữ nguyên.
