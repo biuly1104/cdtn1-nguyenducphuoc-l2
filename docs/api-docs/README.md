@@ -1,18 +1,18 @@
-\# API Documentation – Mekong Mobile Smart CRM
+# API Documentation – Mekong Mobile Smart CRM
 
 
 
-\*\*Project:\*\* Mekong Mobile Smart CRM  
+**Project:** Mekong Mobile Smart CRM
 
-\*\*Business Process:\*\* L2 – Warranty Request Reception and Classification  
+**Business Process:** L2 – Warranty Request Reception and Classification
 
-\*\*Track:\*\* Software Engineering (SE)  
+**Track:** Software Engineering (SE)
 
-\*\*Student:\*\* Nguyen Duc Phuoc – 2374802010402
+**Student:** Nguyen Duc Phuoc – 2374802010402
 
 
 
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -20,25 +20,25 @@ This document describes the REST APIs implemented in the Smart CRM prototype.
 
 
 
-\*\*Base URLs:\*\*
+**Base URLs:**
 
 
 
-\- Direct backend: `http://localhost:8080/api`
+- Direct backend: `http://localhost:8080/api`
 
-\- Through Docker Nginx: `http://localhost:3000/api`
-
-
-
-\*\*Content type:\*\* `application/json`
+- Through Docker Nginx: `http://localhost:3000/api`
 
 
 
-\*\*Authentication:\*\* Not implemented in this prototype. The endpoints do not currently require an access token. The application must not be exposed publicly without appropriate authentication and authorization.
+**Content type:** `application/json`
 
 
 
-\## 2. Ticket API Endpoints
+**Authentication:** Not implemented in this prototype. The endpoints do not currently require an access token. The application must not be exposed publicly without appropriate authentication and authorization.
+
+
+
+## 2. Ticket API Endpoints
 
 
 
@@ -58,7 +58,7 @@ This document describes the REST APIs implemented in the Smart CRM prototype.
 
 
 
-\### 2.1. GET /api/tickets
+### 2.1. GET /api/tickets
 
 
 
@@ -66,7 +66,7 @@ Returns warranty tickets ordered by reception time, newest first.
 
 
 
-\*\*Request:\*\*
+**Request:**
 
 
 
@@ -78,47 +78,47 @@ GET /api/tickets
 
 
 
-\*\*Success:\*\* `200 OK`
+**Success:** `200 OK`
 
 
 
-\*\*Example response (illustrative):\*\*
+**Example response (illustrative):**
 
 
 
 ```json
 
-\[
+[
 
-&#x20; {
+  {
 
-&#x20;   "ticketId": 101,
+    "ticketId": 101,
 
-&#x20;   "ticketCode": "DEMO-TICKET-001",
+    "ticketCode": "DEMO-TICKET-001",
 
-&#x20;   "deviceName": "iPhone 13",
+    "deviceName": "iPhone 13",
 
-&#x20;   "deviceType": "Smartphone",
+    "deviceType": "Smartphone",
 
-&#x20;   "serialNumber": "DEMO-SN-001",
+    "serialNumber": "DEMO-SN-001",
 
-&#x20;   "customerName": "Nguyen Van An",
+    "customerName": "Nguyen Van An",
 
-&#x20;   "customerPhone": "0901000101",
+    "customerPhone": "0901000101",
 
-&#x20;   "categoryId": 101,
+    "categoryId": 101,
 
-&#x20;   "categoryName": "Screen",
+    "categoryName": "Screen",
 
-&#x20;   "description": "Screen issue",
+    "description": "Screen issue",
 
-&#x20;   "priority": "CAO",
+    "priority": "CAO",
 
-&#x20;   "status": "MOI\_TIEP\_NHAN",
+    "status": "MOI_TIEP_NHAN",
 
-&#x20;   "receivedAt": "2026-11-14T03:52:51"
+    "receivedAt": "2026-11-14T03:52:51"
 
-&#x20; }
+  }
 
 ]
 
@@ -130,13 +130,13 @@ The example is illustrative. Actual values depend on the database.
 
 
 
-\*\*Parameters:\*\* None.  
+**Parameters:** None.
 
-\*\*Pagination:\*\* Not implemented.
+**Pagination:** Not implemented.
 
 
 
-\### 2.2. GET /api/tickets/{id}
+### 2.2. GET /api/tickets/{id}
 
 
 
@@ -144,7 +144,7 @@ Returns one ticket by its numeric database ID.
 
 
 
-\*\*Request:\*\*
+**Request:**
 
 
 
@@ -156,19 +156,19 @@ GET /api/tickets/101
 
 
 
-\*\*Path parameter:\*\* `id` — required numeric ticket ID.
+**Path parameter:** `id` — required numeric ticket ID.
 
 
 
-\*\*Success:\*\* `200 OK`, with the ticket fields described in section 2.1.
+**Success:** `200 OK`, with the ticket fields described in section 2.1.
 
 
 
-\*\*Error:\*\* `404 Not Found` when the ticket does not exist.
+**Error:** `404 Not Found` when the ticket does not exist.
 
 
 
-\### 2.3. POST /api/tickets
+### 2.3. POST /api/tickets
 
 
 
@@ -176,7 +176,7 @@ Creates a new warranty ticket. The backend also creates a device record linked t
 
 
 
-\*\*Request:\*\*
+**Request:**
 
 
 
@@ -190,7 +190,7 @@ Content-Type: application/json
 
 
 
-\*\*Example request body:\*\*
+**Example request body:**
 
 
 
@@ -198,19 +198,19 @@ Content-Type: application/json
 
 {
 
-&#x20; "customerId": 101,
+  "customerId": 101,
 
-&#x20; "deviceName": "iPhone 15",
+  "deviceName": "iPhone 15",
 
-&#x20; "deviceType": "Smartphone",
+  "deviceType": "Smartphone",
 
-&#x20; "serialNumber": "TEST-SN-001",
+  "serialNumber": "TEST-SN-001",
 
-&#x20; "categoryId": 101,
+  "categoryId": 101,
 
-&#x20; "description": "Screen flickers during use",
+  "description": "Screen flickers during use",
 
-&#x20; "priority": "CAO"
+  "priority": "CAO"
 
 }
 
@@ -218,11 +218,11 @@ Content-Type: application/json
 
 
 
-\*\*Success:\*\* `201 Created`, returning the created ticket in the format described in section 2.1.
+**Success:** `201 Created`, returning the created ticket in the format described in section 2.1.
 
 
 
-\*\*Validation rules:\*\*
+**Validation rules:**
 
 
 
@@ -242,33 +242,33 @@ Content-Type: application/json
 
 | `description` | Yes | Nonblank, maximum 1,000 characters |
 
-| `priority` | Yes | `THAP`, `TRUNG\_BINH`, or `CAO` |
+| `priority` | Yes | `THAP`, `TRUNG_BINH`, or `CAO` |
 
 
 
-\*\*Errors:\*\*
+**Errors:**
 
 
 
-\- `400 Bad Request`: Missing, blank, oversized, or invalid input.
+- `400 Bad Request`: Missing, blank, oversized, or invalid input.
 
-\- `404 Not Found`: Customer or issue category does not exist.
-
-
-
-\*\*Business rules:\*\*
+- `404 Not Found`: Customer or issue category does not exist.
 
 
 
-\- A unique ticket code is generated using a UUID-based value prefixed with `BH-`.
-
-\- The initial ticket status is `MOI\_TIEP\_NHAN`.
-
-\- Device and ticket creation occur within a transaction.
+**Business rules:**
 
 
 
-\### 2.4. PUT /api/tickets/{id}
+- A unique ticket code is generated using a UUID-based value prefixed with `BH-`.
+
+- The initial ticket status is `MOI_TIEP_NHAN`.
+
+- Device and ticket creation occur within a transaction.
+
+
+
+### 2.4. PUT /api/tickets/{id}
 
 
 
@@ -276,7 +276,7 @@ Updates the category, description, and priority of an existing ticket.
 
 
 
-\*\*Request:\*\*
+**Request:**
 
 
 
@@ -290,7 +290,7 @@ Content-Type: application/json
 
 
 
-\*\*Example request body:\*\*
+**Example request body:**
 
 
 
@@ -298,11 +298,11 @@ Content-Type: application/json
 
 {
 
-&#x20; "categoryId": 101,
+  "categoryId": 101,
 
-&#x20; "description": "Screen issue confirmed during inspection",
+  "description": "Screen issue confirmed during inspection",
 
-&#x20; "priority": "TRUNG\_BINH"
+  "priority": "TRUNG_BINH"
 
 }
 
@@ -310,33 +310,33 @@ Content-Type: application/json
 
 
 
-\*\*Success:\*\* `200 OK`, returning the updated ticket.
+**Success:** `200 OK`, returning the updated ticket.
 
 
 
-\*\*Validation:\*\*
+**Validation:**
 
 
 
-\- `categoryId` must reference an existing category.
+- `categoryId` must reference an existing category.
 
-\- `description` must be nonblank and no longer than 1,000 characters.
+- `description` must be nonblank and no longer than 1,000 characters.
 
-\- `priority` must be `THAP`, `TRUNG\_BINH`, or `CAO`.
-
-
-
-\*\*Errors:\*\*
+- `priority` must be `THAP`, `TRUNG_BINH`, or `CAO`.
 
 
 
-\- `400 Bad Request`: Invalid description or priority.
-
-\- `404 Not Found`: Ticket or category does not exist.
+**Errors:**
 
 
 
-\### 2.5. DELETE /api/tickets/{id}
+- `400 Bad Request`: Invalid description or priority.
+
+- `404 Not Found`: Ticket or category does not exist.
+
+
+
+### 2.5. DELETE /api/tickets/{id}
 
 
 
@@ -344,7 +344,7 @@ Deletes an existing ticket by numeric ID.
 
 
 
-\*\*Request:\*\*
+**Request:**
 
 
 
@@ -356,19 +356,19 @@ DELETE /api/tickets/101
 
 
 
-\*\*Success:\*\* `204 No Content`.
+**Success:** `204 No Content`.
 
 
 
-\*\*Error:\*\* `404 Not Found` if the ticket does not exist.
+**Error:** `404 Not Found` if the ticket does not exist.
 
 
 
-\*\*Warning:\*\* This operation changes database records. Use test data when verifying it.
+**Warning:** This operation changes database records. Use test data when verifying it.
 
 
 
-\## 3. Customer API Endpoints
+## 3. Customer API Endpoints
 
 
 
@@ -394,11 +394,11 @@ The following endpoints are implemented by `CustomerController`.
 
 
 
-\### 3.1. Customer Response Format
+### 3.1. Customer Response Format
 
 
 
-\*\*Example GET request:\*\*
+**Example GET request:**
 
 
 
@@ -410,7 +410,7 @@ GET /api/customers/101
 
 
 
-\*\*Example response:\*\*
+**Example response:**
 
 
 
@@ -418,13 +418,13 @@ GET /api/customers/101
 
 {
 
-&#x20; "createdAt": "2026-11-14T03:52:51",
+  "createdAt": "2026-11-14T03:52:51",
 
-&#x20; "customerId": 101,
+  "customerId": 101,
 
-&#x20; "fullName": "Nguyen Van An",
+  "fullName": "Nguyen Van An",
 
-&#x20; "phone": "0901000101"
+  "phone": "0901000101"
 
 }
 
@@ -436,7 +436,7 @@ The `GET /api/customers` endpoint returns an array of customer objects.
 
 
 
-\### 3.2. Search Customer by Phone
+### 3.2. Search Customer by Phone
 
 
 
@@ -448,15 +448,15 @@ GET /api/customers/search?phone=0901000101
 
 
 
-\*\*Success:\*\* `200 OK` with a customer object.
+**Success:** `200 OK` with a customer object.
 
 
 
-\*\*Error:\*\* `404 Not Found` when no matching customer exists.
+**Error:** `404 Not Found` when no matching customer exists.
 
 
 
-\### 3.3. Create Customer
+### 3.3. Create Customer
 
 
 
@@ -470,7 +470,7 @@ Content-Type: application/json
 
 
 
-\*\*Request body:\*\*
+**Request body:**
 
 
 
@@ -478,9 +478,9 @@ Content-Type: application/json
 
 {
 
-&#x20; "fullName": "Test Customer",
+  "fullName": "Test Customer",
 
-&#x20; "phone": "0901234567"
+  "phone": "0901234567"
 
 }
 
@@ -488,27 +488,27 @@ Content-Type: application/json
 
 
 
-\*\*Success:\*\* `201 Created`, returning the saved customer.
+**Success:** `201 Created`, returning the saved customer.
 
 
 
-\*\*Validation:\*\*
+**Validation:**
 
 
 
-\- `fullName`: Required, nonblank.
+- `fullName`: Required, nonblank.
 
-\- `phone`: Required, exactly 10 or 11 numeric digits.
+- `phone`: Required, exactly 10 or 11 numeric digits.
 
-\- Phone numbers must be unique.
-
-
-
-\*\*Errors:\*\* `400 Bad Request` for invalid input; `409 Conflict` for a duplicate phone number.
+- Phone numbers must be unique.
 
 
 
-\### 3.4. Update Customer
+**Errors:** `400 Bad Request` for invalid input; `409 Conflict` for a duplicate phone number.
+
+
+
+### 3.4. Update Customer
 
 
 
@@ -522,7 +522,7 @@ Content-Type: application/json
 
 
 
-\*\*Request body:\*\*
+**Request body:**
 
 
 
@@ -530,9 +530,9 @@ Content-Type: application/json
 
 {
 
-&#x20; "fullName": "Updated Customer",
+  "fullName": "Updated Customer",
 
-&#x20; "phone": "0901234568"
+  "phone": "0901234568"
 
 }
 
@@ -540,41 +540,15 @@ Content-Type: application/json
 
 
 
-\*\*Success:\*\* `200 OK`.
+**Success:** `200 OK`.
 
 
 
-\*\*Errors:\*\* `400` for invalid input, `404` for an unknown customer, and `409` for a phone number belonging to another customer.
+**Errors:** `400` for invalid input, `404` for an unknown customer, and `409` for a phone number belonging to another customer.
 
 
 
-\### 3.5. Delete Customer
-
-
-
-```http
-
-DELETE /api/customers/101
-
-```
-
-
-
-\*\*Success:\*\* `204 No Content` when the customer has no linked devices.
-
-
-
-\*\*Errors:\*\*
-
-
-
-\- `404 Not Found`: Customer does not exist.
-
-\- `409 Conflict`: Customer has linked devices and cannot be deleted.
-
-
-
-\*\*Verified BUG-03 retest:\*\*
+### 3.5. Delete Customer
 
 
 
@@ -586,7 +560,33 @@ DELETE /api/customers/101
 
 
 
-\*\*Response:\*\* `409 Conflict`
+**Success:** `204 No Content` when the customer has no linked devices.
+
+
+
+**Errors:**
+
+
+
+- `404 Not Found`: Customer does not exist.
+
+- `409 Conflict`: Customer has linked devices and cannot be deleted.
+
+
+
+**Verified BUG-03 retest:**
+
+
+
+```http
+
+DELETE /api/customers/101
+
+```
+
+
+
+**Response:** `409 Conflict`
 
 
 
@@ -594,11 +594,11 @@ DELETE /api/customers/101
 
 {
 
-&#x20; "status": 409,
+  "status": 409,
 
-&#x20; "error": "409 CONFLICT",
+  "error": "409 CONFLICT",
 
-&#x20; "message": "Khong the xoa khach hang dang co thiet bi lien ket"
+  "message": "Khong the xoa khach hang dang co thiet bi lien ket"
 
 }
 
@@ -609,8 +609,66 @@ DELETE /api/customers/101
 Evidence: `docs/screenshots/BUG-03-after.png`.
 
 
+## 4. Issue Category API
 
-\## 4. Common Error Handling
+| Method | Endpoint | Purpose | Success |
+|---|---|---|---|
+| GET | `/api/issue-categories` | List all issue categories | 200 |
+
+### 4.1. GET /api/issue-categories
+
+Returns all available warranty issue categories.
+
+**Request:**
+
+```http
+GET /api/issue-categories
+```
+
+**Parameters:** None.
+
+**Request body:** Not required.
+
+**Success:** `200 OK`.
+
+**Content-Type:** `application/json`.
+
+**Verified response:**
+
+```json
+[
+  {
+    "categoryId": 101,
+    "name": "Loi man hinh"
+  },
+  {
+    "categoryId": 103,
+    "name": "Loi phan mem"
+  },
+  {
+    "categoryId": 102,
+    "name": "Loi pin"
+  }
+]
+```
+
+**Business rules:**
+
+- Categories are retrieved from the database.
+- Category IDs are used when creating or updating warranty tickets.
+- No guaranteed sorting order is implemented.
+- Category creation, update, and deletion endpoints are not implemented.
+
+**Testing evidence:**
+
+- Test date: 2026-11-26.
+- Environment: Independent Docker Compose retest.
+- Actual HTTP status: 200 OK.
+- Actual result: Three seeded issue categories returned.
+- Test result: PASS.
+
+
+## 5. Common Error Handling
 
 
 
@@ -618,7 +676,7 @@ The backend uses an API exception handler to return structured errors.
 
 
 
-\*\*Example:\*\*
+**Example:**
 
 
 
@@ -626,11 +684,11 @@ The backend uses an API exception handler to return structured errors.
 
 {
 
-&#x20; "status": 404,
+  "status": 404,
 
-&#x20; "error": "404 NOT\_FOUND",
+  "error": "404 NOT_FOUND",
 
-&#x20; "message": "Khong tim thay phieu bao hanh"
+  "message": "Khong tim thay phieu bao hanh"
 
 }
 
@@ -666,39 +724,64 @@ Java stack traces are not included in API error responses after the BUG-01 fix.
 
 
 
-\## 5. Limitations and Testing Evidence
+## 6. Limitations and Testing Evidence
 
 
 
-\*\*Current limitations:\*\*
+**Current limitations:**
 
 
 
-\- Authentication and role-based authorization are not implemented.
+- Authentication and role-based authorization are not implemented.
 
-\- Pagination, filtering, and rate limiting are not implemented for ticket listings.
+- Pagination, filtering, and rate limiting are not implemented for ticket listings.
 
-\- The prototype uses HTTP on localhost, without production HTTPS configuration.
+- The prototype uses HTTP on localhost, without production HTTPS configuration.
 
-\- A standalone `GET /api/devices` endpoint was not found in the running application; it must not be assumed to exist.
-
-
-
-\*\*Testing evidence:\*\*
+- A standalone `GET /api/devices` endpoint was not found in the running application; it must not be assumed to exist.
 
 
 
-\- `docs/test-report.md` — 12 API test cases passed.
-
-\- `docs/bug-log.md` — BUG-01, BUG-02, and BUG-03.
-
-\- `docs/screenshots/BUG-03-after.png` — Customer deletion conflict retest.
-
-\- `docs/screenshots/bt3-maven-7-tests-pass.png` — Seven Maven tests passed.
-
-\- `docs/screenshots/bt3-clean-clone-success.png` — Successful deployment from a clean GitHub clone.
+**Testing evidence:**
 
 
 
-\*\*Note:\*\* This document describes the implemented ticket and customer endpoints. Other modules should be documented only after confirming their actual controller mappings and behavior.
+- `docs/test-report.md` — 12 API test cases passed.
+
+- `docs/bug-log.md` — BUG-01, BUG-02, and BUG-03.
+
+- `docs/screenshots/BUG-03-after.png` — Customer deletion conflict retest.
+
+- `docs/screenshots/bt3-maven-7-tests-pass.png` — Seven Maven tests passed.
+
+- `docs/screenshots/bt3-clean-clone-success.png` — Successful deployment from a clean GitHub clone.
+
+
+
+## 7. API Coverage and Deployment Retest
+
+| API Module | Implemented | Documented |
+|---|---:|---:|
+| Customer API | 6 | 6 |
+| Ticket API | 5 | 5 |
+| Issue Category API | 1 | 1 |
+| Total | 12 | 12 |
+
+**API documentation coverage: 100% (12/12 endpoints).**
+
+All endpoints were verified against the actual controller mappings and service implementations.
+
+### Deployment Retest - 2026-11-26
+
+- Independent Docker Compose environment: PASS.
+- Two-command deployment without manual environment configuration: PASS.
+- MySQL healthcheck: PASS.
+- Backend and frontend startup: PASS.
+- GET /api/tickets: HTTP 200, two demo tickets returned.
+- GET /api/issue-categories: HTTP 200, three categories returned.
+- Frontend ticket listing: PASS.
+
+**Evidence:** [Deployment retest screenshot](../screenshots/bt3-retest-two-command-success.png).
+
+**Note:** Documentation coverage does not imply that every endpoint was retested on this date. The prototype is intended for local demonstration, not production deployment.
 

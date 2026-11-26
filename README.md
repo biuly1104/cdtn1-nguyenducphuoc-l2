@@ -5,6 +5,129 @@
 - **Track:** SE
 - **Luồng:** L2 – Tiếp nhận và phân loại yêu cầu bảo hành
 
+## Triển khai nhanh prototype - BT3
+
+### Yêu cầu môi trường
+
+- Docker Desktop có hỗ trợ Docker Compose.
+- Git.
+- Cổng 3000 và 8080 còn trống.
+- Kết nối Internet để tải image và dependencies.
+
+### Clone repository
+
+```bash
+git clone https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2.git
+cd cdtn1-nguyenducphuoc-l2
+```
+
+### Triển khai bằng hai lệnh
+
+Windows CMD:
+
+```cmd
+copy .env.example .env
+docker compose up -d
+```
+
+Linux, macOS hoặc Git Bash:
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+Không cần chỉnh sửa file .env hoặc cài đặt riêng Java, Node.js và MySQL khi triển khai bằng Docker.
+
+### Truy cập hệ thống
+
+| Thành phần | Địa chỉ |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend API | http://localhost:8080/api/tickets |
+| Ticket API qua Nginx | http://localhost:3000/api/tickets |
+| API danh mục lỗi | http://localhost:3000/api/issue-categories |
+
+### Kiểm tra triển khai
+
+```cmd
+docker compose ps
+curl.exe -i http://localhost:3000/api/tickets
+```
+
+Kết quả mong đợi:
+
+- MySQL ở trạng thái Healthy.
+- Backend và Frontend hoạt động.
+- API trả về HTTP 200 OK.
+- Hiển thị hai phiếu mẫu DEMO-TICKET-001 và DEMO-TICKET-002 trên cơ sở dữ liệu mới.
+
+### Tài liệu BT3
+
+| Tài liệu | Đường dẫn |
+|---|---|
+| Test Plan | [Xem tài liệu](docs/test-plan.md) |
+| Test Report | [Xem tài liệu](docs/test-report.md) |
+| Bug Log | [Xem tài liệu](docs/bug-log.md) |
+| Deployment Guide | [Xem tài liệu](docs/deployment-guide.md) |
+| API Docs - 12/12 endpoints | [Xem tài liệu](docs/api-docs/README.md) |
+| Checklist bảo mật | [Xem tài liệu](docs/checklist-bao-mat.md) |
+| Khai báo sử dụng AI | [Xem tài liệu](docs/ai-disclosure.md) |
+
+### Kết quả kiểm thử lại ngày 26/11/2026
+
+- Triển khai bằng hai lệnh: PASS.
+- Không cần cấu hình biến môi trường thủ công: PASS.
+- MySQL, Backend và Frontend: PASS.
+- API danh sách phiếu bảo hành: HTTP 200.
+- API danh mục lỗi: HTTP 200.
+- Giao diện danh sách phiếu bảo hành: PASS.
+- Độ bao phủ tài liệu API: 12/12 endpoint (100%).
+
+![Minh chứng triển khai lại](docs/screenshots/bt3-retest-two-command-success.png)
+
+### Lưu ý bảo mật
+
+Mật khẩu trong .env.example chỉ phục vụ môi trường demo. Không sử dụng mật khẩu này trong production.
+
+Prototype chưa triển khai xác thực, phân quyền và HTTPS. Không triển khai công khai trên Internet.
+
+Các hướng dẫn cài đặt thủ công bên dưới được giữ lại để phục vụ quá trình phát triển và lưu lịch sử thực hiện dự án.
+
+---
+
+### Phiên bản bàn giao BT3 - v1.0
+
+Để triển khai đúng phiên bản bàn giao, clone repository theo tag v1.0:
+
+```bash
+git clone --branch v1.0 https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2.git
+cd cdtn1-nguyenducphuoc-l2
+```
+
+Sau khi clone, thực hiện hai lệnh triển khai:
+
+**Windows CMD:**
+
+```cmd
+copy .env.example .env
+docker compose up -d
+```
+
+**Linux/macOS/Git Bash:**
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+- [Phiên bản bàn giao v1.0](https://github.com/biuly1104/cdtn1-nguyenducphuoc-l2/tree/v1.0)
+- [API Documentation](docs/api-docs/README.md)
+- [Deployment Guide](docs/deployment-guide.md)
+
+
+
+
 ## 1. Mục tiêu
 
 Xây dựng chức năng tiếp nhận và phân loại yêu cầu bảo hành cho hệ thống Smart CRM – Mekong Mobile.
@@ -294,7 +417,8 @@ Các tài liệu phân tích, thiết kế và đặc tả được lưu trong t
 - [x] Hoàn thành kế hoạch kiểm thử tại `docs/test-plan.md`.
 - [x] Thực hiện 12 test case API, kết quả **12 PASS, 0 FAIL**.
 - [x] Chạy kiểm thử tự động bằng Maven, kết quả **7 tests, 0 failures, 0 errors, BUILD SUCCESS**.
-- [x] Ghi nhận, sửa lỗi và kiểm thử lại **3 lỗi BUG-01, BUG-02, BUG-03**, trong đó có lỗi mức Major.
+- [x] Ghi nhận, sửa lỗi và kiểm thử lại **4 lỗi BUG-01, BUG-02, BUG-03, BUG-04**, gồm 3 lỗi Major và 1 lỗi Minor.
+- [x] Khắc phục lỗi thiếu biến môi trường DB_PASSWORD khi triển khai Docker Compose (BUG-04). Kiểm thử lại quy trình triển khai bằng hai lệnh thành công ngày 26/11/2026.
 - [x] Khắc phục lỗi API trả về thông tin stack trace (BUG-01).
 - [x] Khắc phục lỗi thông báo API không đầy đủ (BUG-02).
 - [x] Khắc phục lỗi xóa khách hàng có thiết bị liên kết: trả về **HTTP 409 Conflict** thay vì HTTP 500 (BUG-03).

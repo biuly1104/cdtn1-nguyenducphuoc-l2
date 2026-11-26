@@ -36,10 +36,44 @@
 
 **Kết quả kiểm chứng Buổi 10:** Đã thực hiện luồng tiếp nhận phiếu bảo hành trên giao diện React, kết nối Backend Spring Boot và MySQL thành công. Chạy toàn bộ 7 bài kiểm thử với kết quả `BUILD SUCCESS`.
 
+## Bổ sung khai báo AI - BT3: Kiểm thử và đóng gói prototype
+
+| Công cụ AI | Dùng vào việc gì | Áp dụng ở phần nào | Cách kiểm chứng |
+|---|---|---|---|
+| ChatGPT | Hỗ trợ xây dựng kế hoạch kiểm thử và các trường hợp kiểm thử API | `docs/test-plan.md`, `docs/test-report.md` | Trực tiếp thực hiện 12 test case bằng Postman, kiểm tra HTTP status, response và lưu ảnh minh chứng |
+| ChatGPT | Hỗ trợ phân tích nguyên nhân và đề xuất phương án sửa lỗi BUG-01, BUG-02, BUG-03 | Backend, `docs/bug-log.md` | Kiểm tra mã nguồn, thực hiện sửa lỗi và gọi lại API để xác nhận kết quả |
+| ChatGPT | Hỗ trợ xây dựng cấu hình đóng gói ứng dụng bằng Docker | Dockerfile, `docker-compose.yml`, `.env.example`, `data/mysql/` | Trực tiếp build và chạy Docker Compose, kiểm tra container, API và giao diện |
+| ChatGPT | Hỗ trợ xử lý lỗi kết nối MySQL khi chạy kiểm thử Maven trong Docker | Backend, `docs/test-report.md` | Chạy lại Maven và xác nhận 7 tests, 0 failures, 0 errors, BUILD SUCCESS |
+| ChatGPT | Hỗ trợ xây dựng tài liệu triển khai và checklist bảo mật | `docs/deployment-guide.md`, `docs/checklist-bao-mat.md` | Đối chiếu với cấu hình thực tế và kết quả kiểm thử, ghi nhận các hạn chế chưa triển khai |
+
+## Bổ sung khai báo AI - Sửa bài BT3 (26/11/2026)
+
+| Công cụ AI | Dùng vào việc gì | Áp dụng ở phần nào | Cách kiểm chứng |
+|---|---|---|---|
+| ChatGPT | Hỗ trợ phân tích phản hồi của giảng viên và lập kế hoạch sửa bài | Hồ sơ BT3 | Đối chiếu các nội dung cần sửa với phản hồi của giảng viên |
+| ChatGPT | Hỗ trợ xác định nguyên nhân và phương án sửa BUG-04 | `.env.example`, `docker-compose.yml` | Kiểm tra cấu hình Docker Compose và trực tiếp triển khai lại bằng hai lệnh trên bản clone cục bộ độc lập |
+| ChatGPT | Hỗ trợ rà soát và hoàn thiện tài liệu API tiếng Anh | `docs/api-docs/README.md` | Đối chiếu ba Controller và các Service thực tế, xác nhận tài liệu bao phủ 12/12 endpoint |
+| ChatGPT | Hỗ trợ cập nhật hướng dẫn triển khai bằng hai lệnh | `README.md`, `docs/deployment-guide.md` | Trực tiếp chạy Docker Compose, kiểm tra MySQL healthcheck, Backend, Frontend và API |
+| ChatGPT | Hỗ trợ soạn thảo, chỉnh sửa và đồng bộ tài liệu kiểm thử | `docs/test-report.md`, `docs/bug-log.md` | Đối chiếu kết quả CMD, HTTP response, commit sửa lỗi và ảnh minh chứng |
+| ChatGPT | Hỗ trợ rà soát bảo mật và kiểm tra Git | `docs/checklist-bao-mat.md`, `.gitignore` | Trực tiếp chạy git check-ignore, git ls-files và git log để kiểm tra file .env |
+| ChatGPT | Hỗ trợ sửa định dạng Markdown và cung cấp lệnh PowerShell | Các tài liệu trong `docs/` | Trực tiếp thực hiện lệnh và kiểm tra kết quả trên máy cá nhân |
+| ChatGPT | Hỗ trợ soạn thảo nội dung khai báo sử dụng AI | `docs/ai-disclosure.md` | Đọc lại và đối chiếu với quá trình sử dụng AI thực tế |
+
+### Phạm vi trách nhiệm và kiểm chứng
+
+AI được sử dụng để hỗ trợ phân tích, đề xuất giải pháp, cung cấp mã nguồn, câu lệnh, soạn thảo và chỉnh sửa tài liệu.
+
+Sinh viên trực tiếp thực hiện các thao tác trên máy tính, kiểm tra mã nguồn, chạy hệ thống, thực hiện kiểm thử và lưu minh chứng thực tế.
+
+Các kết quả PASS được ghi nhận dựa trên kết quả kiểm thử thực tế, không sử dụng kết quả giả lập do AI tạo ra để thay thế minh chứng.
+
+Sinh viên chịu trách nhiệm kiểm tra tính chính xác của nội dung do AI hỗ trợ trước khi nộp bài.
+
+## Cam kết
 
 
 Tôi xác nhận đã đọc, hiểu và chịu trách nhiệm về toàn bộ nội dung nộp.
 
 **Họ tên:** Nguyễn Đức Phước  
 **MSSV:** 2374802010402  
-**Ngày:** 09/10/2026
+**Ngày:** 26/11/2026

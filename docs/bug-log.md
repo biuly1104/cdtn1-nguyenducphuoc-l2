@@ -1,42 +1,42 @@
-\# Bug Log – Mekong Mobile Smart CRM
+# Bug Log – Mekong Mobile Smart CRM
 
 
 
-\## BUG-01 – API exposes Java stack trace
+## BUG-01 – API exposes Java stack trace
 
 
 
-\- \*\*Severity:\*\* Major
+- **Severity:** Major
 
-\- \*\*Related Test Case:\*\* TC10 – Security
+- **Related Test Case:** TC10 – Security
 
-\- \*\*Module:\*\* Backend – API Error Handling
+- **Module:** Backend – API Error Handling
 
-\- \*\*Status:\*\* Fixed \& Retested (PASS)
+- **Status:** Fixed & Retested (PASS)
 
-\- \*\*Description:\*\* API trả về thông tin stack trace Java trong JSON khi xảy ra lỗi, làm lộ thông tin nội bộ của Backend.
+- **Description:** API trả về thông tin stack trace Java trong JSON khi xảy ra lỗi, làm lộ thông tin nội bộ của Backend.
 
-\- \*\*Steps to Reproduce:\*\*
+- **Steps to Reproduce:**
 
-&#x20; 1. Khởi động Backend với cấu hình ban đầu.
+  1. Khởi động Backend với cấu hình ban đầu.
 
-&#x20; 2. Gửi `GET http://localhost:8080/api/tickets/999999` bằng Postman.
+  2. Gửi `GET http://localhost:8080/api/tickets/999999` bằng Postman.
 
-&#x20; 3. Kiểm tra JSON trả về.
+  3. Kiểm tra JSON trả về.
 
-\- \*\*Expected Result:\*\* HTTP 404, response không chứa stack trace.
+- **Expected Result:** HTTP 404, response không chứa stack trace.
 
-\- \*\*Actual Result (Before Fix):\*\* HTTP 404, response chứa trường `trace` với thông tin lớp và phương thức Java.
+- **Actual Result (Before Fix):** HTTP 404, response chứa trường `trace` với thông tin lớp và phương thức Java.
 
-\- \*\*Root Cause:\*\* Spring Boot DevTools áp dụng các thuộc tính mặc định dành cho môi trường phát triển.
+- **Root Cause:** Spring Boot DevTools áp dụng các thuộc tính mặc định dành cho môi trường phát triển.
 
-\- \*\*Fix:\*\* Thêm `spring.devtools.add-properties=false` vào `backend/src/main/resources/application.properties`.
+- **Fix:** Thêm `spring.devtools.add-properties=false` vào `backend/src/main/resources/application.properties`.
 
-\- \*\*Retest Result:\*\* HTTP 404, JSON không còn trường `trace` – PASS.
+- **Retest Result:** HTTP 404, JSON không còn trường `trace` – PASS.
 
-\- \*\*Fix Commit:\*\* `ab5a955`
+- **Fix Commit:** `ab5a955`
 
-\- \*\*Evidence:\*\* Ảnh Postman trước và sau khi sửa lỗi TC10.
+- **Evidence:** Ảnh Postman trước và sau khi sửa lỗi TC10.
 
 ## BUG-02 – API không trả về thông báo lỗi chi tiết
 
@@ -76,3 +76,50 @@
 - **Fix Commit:** `8a12de2`
 - **Evidence:** `docs/screenshots/BUG-03-after.png`.
 
+## BUG-04 - Docker Compose không khởi động do thiếu biến môi trường
+
+- **Severity:** Major
+- **Related Test Case:** Deployment Retest - 26/11/2026
+- **Module:** Docker Compose - Environment Configuration
+- **Status:** Fixed & Retested (PASS)
+- **Source:** Phản hồi của giảng viên sau khi chấm BT3.
+- **Description:** Prototype không thể khởi động bằng hai lệnh triển khai do biến DB_PASSWORD trong file .env.example chưa có giá trị mặc định.
+- **Steps to Reproduce:**
+  1. Clone repository trước khi sửa lỗi.
+  2. Chạy `copy .env.example .env` trên Windows hoặc `cp .env.example .env` trên Linux.
+  3. Chạy `docker compose up -d`.
+  4. Kiểm tra thông báo lỗi.
+- **Expected Result:** Hệ thống khởi động thành công mà không cần chỉnh sửa biến môi trường thủ công.
+- **Actual Result (Before Fix):** Docker Compose báo lỗi thiếu biến môi trường DB_PASSWORD và không thể khởi động hệ thống.
+- **Root Cause:** File .env.example để trống DB_PASSWORD, trong khi docker-compose.yml yêu cầu biến này phải có giá trị.
+- **Fix:** Cập nhật .env.example với mật khẩu mặc định dành riêng cho môi trường demo. Đồng thời cập nhật Deployment Guide và README để hướng dẫn triển khai bằng hai lệnh.
+- **Retest Date:** 26/11/2026.
+- **Retest Environment:** Bản clone cục bộ độc lập bt3-retest, sử dụng Docker network và MySQL volume mới.
+- **Retest Result:**
+  - Triển khai bằng hai lệnh: PASS.
+  - Không cần cấu hình biến môi trường thủ công: PASS.
+  - MySQL healthcheck: PASS.
+  - Backend và Frontend startup: PASS.
+  - GET /api/tickets: HTTP 200.
+  - GET /api/issue-categories: HTTP 200.
+  - Giao diện hiển thị hai phiếu bảo hành mẫu: PASS.
+- **Fix Commit:** `ec9b949`
+- **Evidence:** [Deployment retest screenshot](screenshots/bt3-retest-two-command-success.png).
+- **Security Note:** Mật khẩu mặc định chỉ dành cho môi trường demo, không sử dụng trong production.
+
+## Tổng hợp lỗi
+
+| Bug ID | Severity | Status | Retest |
+|---|---|---|---|
+| BUG-01 | Major | Fixed | PASS |
+| BUG-02 | Minor | Fixed | PASS |
+| BUG-03 | Major | Fixed | PASS |
+| BUG-04 | Major | Fixed | PASS |
+
+- Tổng số lỗi ghi nhận: 4.
+- Major: 3.
+- Minor: 1.
+- Đã sửa và kiểm thử lại thành công: 4.
+- Chưa sửa: 0.
+
+BUG-04 được bổ sung sau phản hồi của giảng viên. Kết quả kiểm thử từ tag v1.0 sẽ được xác nhận riêng sau khi phát hành.
